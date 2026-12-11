@@ -1,0 +1,7 @@
+# simulation outputs
+sim/*.vvp
+sim/*.vcd
+sim/*.log
+*.vcd
+*.vvp
+__pycache__/

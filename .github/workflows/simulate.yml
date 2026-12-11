@@ -1,0 +1,39 @@
+name: RTL simulation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  simulate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Icarus Verilog
+        run: sudo apt-get update && sudo apt-get install -y iverilog
+
+      - name: Check .mem files match the .asm sources
+        run: |
+          for p in demo_program full_test; do
+            python3 tools/assembler.py programs/$p.asm /tmp/$p.mem
+            diff -u programs/$p.mem /tmp/$p.mem
+          done
+
+      - name: Golden model (Python ISA simulator)
+        run: |
+          python3 tools/isa_sim.py programs/demo_program.mem
+          python3 tools/isa_sim.py programs/full_test.mem
+
+      - name: Run Verilog regression
+        run: bash run_tests.sh
+
+      - name: Upload logs and waveforms
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulation-results
+          path: |
+            sim/*.log
+            sim/*.vcd

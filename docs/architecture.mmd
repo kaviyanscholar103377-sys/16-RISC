@@ -1,0 +1,22 @@
+flowchart LR
+    PC["Program Counter<br/>8-bit"] -->|pc| IMEM["Instruction Memory<br/>256 x 16"]
+    IMEM -->|"instr[15:0]"| DEC["Field decode<br/>op / rd / rs / rt / imm6"]
+    DEC -->|"opcode[15:12]"| CU["Control Unit"]
+    DEC -->|"rs [8:6]"| RF["Register File<br/>8 x 16, R0 = 0"]
+    DEC -->|"rt [5:3] or rd [11:9]"| RF
+    DEC -->|"imm6 → sign-extend"| SX["imm_ext 16-bit"]
+    RF -->|rd1| ALU["ALU<br/>8 operations"]
+    RF -->|rd2| MUXB{"alu_src<br/>mux"}
+    SX --> MUXB
+    MUXB -->|B| ALU
+    ALU -->|"address = result[7:0]"| DMEM["Data Memory<br/>256 x 16"]
+    RF -->|"rd2 = store data"| DMEM
+    ALU -->|result| WB{"mem_to_reg<br/>mux"}
+    DMEM -->|read_data| WB
+    WB -->|"write-back to rd"| RF
+    ALU -->|zero| NPC["Next-PC logic<br/>HALT / branch / JMP / PC+1"]
+    SX --> NPC
+    DEC -->|"target[7:0]"| NPC
+    CU -.->|"branch_eq, branch_ne, jump, halt"| NPC
+    CU -.->|"reg_write, mem_write, alu_src, alu_ctrl, mem_to_reg"| ALU
+    NPC -->|next_pc| PC

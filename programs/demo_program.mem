@@ -1,0 +1,9 @@
+820A  //   0: ADDI R1, R0, 10
+8405  //   1: ADDI R2, R0, 5
+0650  //   2: ADD  R3, R1, R2
+1850  //   3: SUB  R4, R1, R2
+A600  //   4: ST   R3, 0(R0)
+9A00  //   5: LD   R5, 0(R0)
+B741  //   6: BEQ  R3, R5, done
+8D41  //   7: ADDI R6, R5, 1
+E000  //   8: HALT

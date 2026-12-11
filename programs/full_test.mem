@@ -1,0 +1,27 @@
+820C  //   0: ADDI R1, R0, 12
+840A  //   1: ADDI R2, R0, 10
+2650  //   2: AND  R3, R1, R2
+3850  //   3: OR   R4, R1, R2
+4A50  //   4: XOR  R5, R1, R2
+5C40  //   5: NOT  R6, R1
+6E40  //   6: SHL  R7, R1
+7FC0  //   7: SHR  R7, R7
+1C88  //   8: SUB  R6, R2, R1
+8DBF  //   9: ADDI R6, R6, -1
+A205  //  10: ST   R1, 5(R0)
+8603  //  11: ADDI R3, R0, 3
+98C2  //  12: LD   R4, 2(R3)
+B282  //  13: BEQ  R1, R2, bad
+C301  //  14: BNE  R1, R4, bad
+C281  //  15: BNE  R1, R2, skip
+821F  //  16: ADDI R1, R0, 31
+8A03  //  17: ADDI R5, R0, 3
+8400  //  18: ADDI R2, R0, 0
+8487  //  19: ADDI R2, R2, 7
+8B7F  //  20: ADDI R5, R5, -1
+CA3D  //  21: BNE  R5, R0, loop
+D018  //  22: JMP  end
+8200  //  23: ADDI R1, R0, 0
+8005  //  24: ADDI R0, R0, 5
+A4FF  //  25: ST   R2, -1(R3)
+E000  //  26: HALT
